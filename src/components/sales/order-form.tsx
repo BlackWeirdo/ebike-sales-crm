@@ -38,6 +38,10 @@ export function OrderForm({
   const [lines, setLines] = useState<Line[]>([emptyLine()]);
 
   const prodMap = new Map(products.map((p) => [p.id, p]));
+  // map id→nhãn để Select hiển thị TÊN (không phải UUID) khi đã chọn
+  const productLabels: Record<string, string> = Object.fromEntries(
+    products.map((p) => [p.id, `${p.name} — còn ${p.stock_qty}`]),
+  );
 
   const update = (i: number, patch: Partial<Line>) =>
     setLines((ls) => ls.map((l, idx) => (idx === i ? { ...l, ...patch } : l)));
@@ -113,6 +117,7 @@ export function OrderForm({
             >
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_auto] sm:items-center">
                 <Select
+                  items={productLabels}
                   value={line.product_id}
                   onValueChange={(v) => {
                     const id = String(v ?? "");

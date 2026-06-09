@@ -43,6 +43,14 @@ export function PaymentForm({
     [orders, customerId],
   );
 
+  // map id→nhãn để Select hiển thị tên/số đơn (không phải UUID)
+  const customerLabels: Record<string, string> = Object.fromEntries(
+    customers.map((c) => [c.id, `${c.name} ${c.type === "wholesale" ? "(Đại lý)" : "(Lẻ)"}`]),
+  );
+  const orderLabels: Record<string, string> = Object.fromEntries(
+    customerOrders.map((o) => [o.id, `${o.order_no} · ${formatVND(o.total)}`]),
+  );
+
   function submit() {
     if (!customerId) {
       toast.error("Chọn khách hàng");
@@ -78,6 +86,7 @@ export function PaymentForm({
       <div className="grid gap-2">
         <Label>Khách hàng *</Label>
         <Select
+          items={customerLabels}
           value={customerId}
           onValueChange={(v) => {
             setCustomerId(String(v ?? ""));
@@ -99,7 +108,7 @@ export function PaymentForm({
 
       <div className="grid gap-2">
         <Label>Gắn với đơn (tùy chọn — bỏ trống = thanh toán cấp tài khoản)</Label>
-        <Select value={orderId} onValueChange={(v) => setOrderId(String(v ?? ""))} disabled={!customerId}>
+        <Select items={orderLabels} value={orderId} onValueChange={(v) => setOrderId(String(v ?? ""))} disabled={!customerId}>
           <SelectTrigger className="w-full">
             <SelectValue placeholder="— Không gắn đơn —" />
           </SelectTrigger>

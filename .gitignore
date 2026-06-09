@@ -43,3 +43,6 @@ next-env.d.ts
 
 # Claude Code tooling (khong thuoc app)
 /.claude/
+
+# dev server log
+dev.log

@@ -38,7 +38,11 @@ export function CustomerForm({
       </div>
       <div className="grid gap-2">
         <Label htmlFor="type">Loại khách</Label>
-        <Select name="type" defaultValue={customer?.type ?? "retail"}>
+        <Select
+          name="type"
+          defaultValue={customer?.type ?? "retail"}
+          items={{ retail: "Khách lẻ", wholesale: "Đại lý (công nợ)" }}
+        >
           <SelectTrigger id="type">
             <SelectValue />
           </SelectTrigger>

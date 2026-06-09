@@ -29,6 +29,11 @@ export function ReceiptForm({ products }: { products: ProductOption[] }) {
   const [note, setNote] = useState("");
   const [lines, setLines] = useState<Line[]>([emptyLine()]);
 
+  // map id→nhãn để Select hiển thị TÊN (không phải UUID) khi đã chọn
+  const productLabels: Record<string, string> = Object.fromEntries(
+    products.map((p) => [p.id, `${p.code} — ${p.name}`]),
+  );
+
   const update = (i: number, patch: Partial<Line>) =>
     setLines((ls) => ls.map((l, idx) => (idx === i ? { ...l, ...patch } : l)));
   const addLine = () => setLines((ls) => [...ls, emptyLine()]);
@@ -87,6 +92,7 @@ export function ReceiptForm({ products }: { products: ProductOption[] }) {
             <div className="grid gap-1">
               <Label className="text-xs text-muted-foreground sm:hidden">Sản phẩm</Label>
               <Select
+                items={productLabels}
                 value={line.product_id}
                 onValueChange={(v) => {
                   const id = String(v ?? "");
